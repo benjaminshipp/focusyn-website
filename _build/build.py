@@ -100,7 +100,7 @@ def head(title, description, path, extra=""):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="logo" href="/" aria-label="Focusyn home"><img src="/assets/img/logo.png" alt="" width="22" height="26">Focusyn</a>
+  <a class="logo" href="/" aria-label="Focusyn Audio home"><img src="/assets/img/logo.png" alt="" width="22" height="26">Focusyn Audio</a>
 </header>
 """
 
