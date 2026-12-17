@@ -18,6 +18,9 @@ PRIVACY_URL = "/privacy/"
 # "https://apps.apple.com/app/focusyn/id1234567890". While empty, buttons say "Coming soon".
 APP_STORE_URL = ""
 
+# Public TestFlight link. focusyn.audio/beta forwards here (Instagram's browser breaks the raw link).
+TESTFLIGHT_URL = "https://testflight.apple.com/join/Enb6VNNv"
+
 YEAR = 2026
 
 
@@ -311,6 +314,35 @@ def not_found():
 """ + footer()
 
 
+def beta():
+    u = TESTFLIGHT_URL
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url={u}">
+<title>Focusyn beta | Focusyn Audio</title>
+<link rel="icon" href="/favicon.png">
+<link rel="canonical" href="{u}">
+<style>
+body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#05060f;color:#dcdcdc;font:16px/1.5 -apple-system,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}}
+a.btn{{display:inline-block;margin-top:16px;padding:12px 22px;border:1px solid #E8914A;border-radius:10px;color:#E8914A;text-decoration:none;font-style:italic}}
+</style>
+<script>location.replace({json.dumps(u)});</script>
+</head>
+<body>
+<main>
+<p>Opening the Focusyn beta in TestFlight…</p>
+<a class="btn" href="{u}">Join the Focusyn beta</a>
+<p style="font-size:13px;opacity:.6;margin-top:18px">If nothing happens, tap the button or open this page in Safari.</p>
+</main>
+</body>
+</html>
+"""
+
+
 def relativise(rel, text):
     """Make root links relative so the site works at any address (custom domain or a sub-folder preview)."""
     depth = rel.count("/")
@@ -334,6 +366,7 @@ if __name__ == "__main__":
     write("support/index.html", support())
     write("privacy/index.html", privacy())
     write("404.html", not_found())
+    write("beta/index.html", beta())
     write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE_URL}/</loc></url>
