@@ -165,11 +165,14 @@ def home():
     return head("Focusyn Audio", desc, "/",
                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n') + f"""
 <main id="main">
-  <section class="hero">
+  <section class="hero hero-split">
     <div class="wrap">
-      <h1 class="reveal">Immersive audio,<br>human made.</h1>
-      <p class="reveal">Over 300 original ambient compositions for deep focus and better sleep, from the producer behind Focusyn Audio &amp; Focus Soundscapes&#39; cyberpunk creations.</p>
-      <div class="reveal">{store_button()}</div>
+      <div class="hero-copy">
+        <h1 class="reveal">Immersive audio,<br>human made.</h1>
+        <p class="reveal">Over 300 original ambient compositions for deep focus and better sleep, from the producer behind Focusyn Audio &amp; Focus Soundscapes&#39; cyberpunk creations.</p>
+        <div class="reveal">{store_button()}</div>
+      </div>
+      <div class="media reveal"><img class="shot" src="/assets/img/ui/home.webp" alt="Focusyn playing the track Home" width="640" height="1315" fetchpriority="high"></div>
     </div>
   </section>
 
