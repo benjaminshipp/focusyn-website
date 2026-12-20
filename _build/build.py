@@ -169,24 +169,11 @@ def home():
     return head("Focusyn Audio", desc, "/",
                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n') + f"""
 <main id="main">
-  <section class="hero hero-pills">
-    <div class="pills pills-a" aria-hidden="true">
-      <span class="pill" style="--t:15%;--l:5%;--w:230px;--d:.15s;--f:7s"><img src="/assets/img/pills/focus.webp" alt="" width="520" height="142"></span>
-      <span class="pill" style="--t:35%;--l:10%;--w:190px;--d:.35s;--f:8s"><img src="/assets/img/pills/rain.webp" alt="" width="520" height="142"></span>
-      <span class="pill" style="--t:55%;--l:3%;--w:205px;--d:.55s;--f:6.5s"><img src="/assets/img/pills/low.webp" alt="" width="520" height="142"></span>
-      <span class="pill" style="--t:74%;--l:11%;--w:175px;--d:.75s;--f:7.5s"><img src="/assets/img/pills/dark.webp" alt="" width="520" height="142"></span>
-    </div>
+  <section class="hero">
     <div class="wrap">
       <h1 class="reveal">Immersive audio,<br>human made.</h1>
       <p class="reveal">Over 300 original ambient compositions for deep focus and better sleep, from the producer behind Focusyn Audio &amp; Focus Soundscapes&#39; cyberpunk creations.</p>
       <div class="reveal">{store_button()}</div>
-    </div>
-    <div class="pills pills-b" aria-hidden="true">
-      <span class="pill" style="--t:13%;--r:5%;--w:230px;--d:.25s;--f:7.2s"><img src="/assets/img/pills/sleep.webp" alt="" width="520" height="142"></span>
-      <span class="pill" style="--t:31%;--r:12%;--w:185px;--d:.45s;--f:6.8s"><img src="/assets/img/pills/wind.webp" alt="" width="520" height="142"></span>
-      <span class="pill" style="--t:49%;--r:3%;--w:205px;--d:.65s;--f:8.2s"><img src="/assets/img/pills/raised.webp" alt="" width="520" height="142"></span>
-      <span class="pill" style="--t:67%;--r:11%;--w:180px;--d:.85s;--f:7s"><img src="/assets/img/pills/calm.webp" alt="" width="520" height="142"></span>
-      <span class="pill" style="--t:84%;--r:4%;--w:170px;--d:1.05s;--f:6.6s"><img src="/assets/img/pills/bright.webp" alt="" width="520" height="142"></span>
     </div>
   </section>
 
