@@ -16,7 +16,8 @@ PRIVACY_URL = "/privacy/"
 
 # Paste the App Store link here once the app is live, e.g.
 # "https://apps.apple.com/app/focusyn/id1234567890". While empty, buttons say "Coming soon".
-APP_STORE_URL = ""
+APP_STORE_URL = "https://apps.apple.com/app/focusyn/id6751258965"
+APP_STORE_ID = "6751258965"
 
 # Public TestFlight link. focusyn.audio/beta forwards here (Instagram's browser breaks the raw link).
 TESTFLIGHT_URL = "https://testflight.apple.com/join/Enb6VNNv"
@@ -82,6 +83,7 @@ def head(title, description, path, extra=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{url}">
@@ -315,7 +317,14 @@ def not_found():
 
 
 def beta():
-    u = TESTFLIGHT_URL
+    return redirect_page(TESTFLIGHT_URL, "Focusyn beta", "Opening the Focusyn beta in TestFlight…", "Join the Focusyn beta")
+
+
+def app_link():
+    return redirect_page(APP_STORE_URL, "Focusyn on the App Store", "Opening Focusyn on the App Store…", "Get Focusyn on the App Store")
+
+
+def redirect_page(u, name, msg, label):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -323,7 +332,7 @@ def beta():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="refresh" content="0; url={u}">
-<title>Focusyn beta | Focusyn Audio</title>
+<title>{name} | Focusyn Audio</title>
 <link rel="icon" href="/favicon.png">
 <link rel="canonical" href="{u}">
 <style>
@@ -334,8 +343,8 @@ a.btn{{display:inline-block;margin-top:16px;padding:12px 22px;border:1px solid #
 </head>
 <body>
 <main>
-<p>Opening the Focusyn beta in TestFlight…</p>
-<a class="btn" href="{u}">Join the Focusyn beta</a>
+<p>{msg}</p>
+<a class="btn" href="{u}">{label}</a>
 <p style="font-size:13px;opacity:.6;margin-top:18px">If nothing happens, tap the button or open this page in Safari.</p>
 </main>
 </body>
@@ -367,6 +376,7 @@ if __name__ == "__main__":
     write("privacy/index.html", privacy())
     write("404.html", not_found())
     write("beta/index.html", beta())
+    write("app/index.html", app_link())
     write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE_URL}/</loc></url>
