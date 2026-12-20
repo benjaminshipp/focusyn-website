@@ -24,6 +24,10 @@ TESTFLIGHT_URL = "https://testflight.apple.com/join/Enb6VNNv"
 
 YEAR = 2026
 
+# Cache-busting: changes whenever the CSS/JS change, so browsers fetch the new files.
+import hashlib
+ASSET_V = hashlib.md5((ROOT / "assets/css/site.css").read_bytes() + (ROOT / "assets/js/site.js").read_bytes()).hexdigest()[:8]
+
 
 # ---------------------------------------------------------------- icons
 
@@ -99,7 +103,7 @@ def head(title, description, path, extra=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/adventor-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 {extra}<script>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>
@@ -121,7 +125,7 @@ def footer():
     </nav>
   </div>
 </footer>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
@@ -291,7 +295,7 @@ def privacy():
 <link rel="canonical" href="{SITE_URL}/privacy/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 </head>
 <body class="policy">
 <main id="main">
