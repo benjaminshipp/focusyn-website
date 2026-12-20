@@ -17,6 +17,19 @@ PRIVACY_URL = "/privacy/"
 # Paste the App Store link here once the app is live, e.g.
 # "https://apps.apple.com/app/focusyn/id1234567890". While empty, buttons say "Coming soon".
 APP_STORE_URL = "https://apps.apple.com/app/focusyn/id6751258965"
+
+# App Store Connect campaign links (App Analytics > Acquisition > Campaigns shows downloads per "ct").
+APP_PROVIDER_ID = "128074816"
+def campaign_url(ct):
+    return f"https://apps.apple.com/app/apple-store/id6751258965?pt={APP_PROVIDER_ID}&ct={ct}&mt=8"
+
+# Short links: focusyn.audio/<path> forwards to the App Store tagged with that campaign.
+# Add a line here for a new source, then rebuild.
+CAMPAIGN_LINKS = {
+    "app": "link",        # general link (stories, bios, anywhere)
+    "yt": "youtube",
+    "ig": "instagram",
+}
 APP_STORE_ID = "6751258965"
 
 # Public TestFlight link. focusyn.audio/beta forwards here (Instagram's browser breaks the raw link).
@@ -76,7 +89,7 @@ def icon(name):
 def store_button():
     """Outlined italic button. Says 'Coming soon' until APP_STORE_URL is filled in."""
     if APP_STORE_URL:
-        return f'<a class="btn" href="{APP_STORE_URL}" rel="noopener">{icon("apple")}Download on the App Store</a>'
+        return f'<a class="btn" href="{campaign_url('website').replace('&', '&amp;')}" rel="noopener">{icon("apple")}Download on the App Store</a>'
     return f'<span class="btn" role="note">{icon("apple")}Coming soon to the App Store</span>'
 
 
@@ -324,21 +337,22 @@ def beta():
     return redirect_page(TESTFLIGHT_URL, "Focusyn beta", "Opening the Focusyn beta in TestFlight…", "Join the Focusyn beta")
 
 
-def app_link():
-    return redirect_page(APP_STORE_URL, "Focusyn on the App Store", "Opening Focusyn on the App Store…", "Get Focusyn on the App Store")
+def app_link(ct):
+    return redirect_page(campaign_url(ct), "Focusyn on the App Store", "Opening Focusyn on the App Store…", "Get Focusyn on the App Store")
 
 
 def redirect_page(u, name, msg, label):
+    ua = u.replace("&", "&amp;")
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="refresh" content="0; url={u}">
+<meta http-equiv="refresh" content="0; url={ua}">
 <title>{name} | Focusyn Audio</title>
 <link rel="icon" href="/favicon.png">
-<link rel="canonical" href="{u}">
+<link rel="canonical" href="{ua}">
 <style>
 body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#05060f;color:#dcdcdc;font:16px/1.5 -apple-system,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}}
 a.btn{{display:inline-block;margin-top:16px;padding:12px 22px;border:1px solid #E8914A;border-radius:10px;color:#E8914A;text-decoration:none;font-style:italic}}
@@ -348,7 +362,7 @@ a.btn{{display:inline-block;margin-top:16px;padding:12px 22px;border:1px solid #
 <body>
 <main>
 <p>{msg}</p>
-<a class="btn" href="{u}">{label}</a>
+<a class="btn" href="{ua}">{label}</a>
 <p style="font-size:13px;opacity:.6;margin-top:18px">If nothing happens, tap the button or open this page in Safari.</p>
 </main>
 </body>
@@ -380,7 +394,8 @@ if __name__ == "__main__":
     write("privacy/index.html", privacy())
     write("404.html", not_found())
     write("beta/index.html", beta())
-    write("app/index.html", app_link())
+    for path, ct in CAMPAIGN_LINKS.items():
+        write(f"{path}/index.html", app_link(ct))
     write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE_URL}/</loc></url>
