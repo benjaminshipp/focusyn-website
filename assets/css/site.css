@@ -110,12 +110,14 @@ h2 { font-size: clamp(24px, 2.2vw, 28px); line-height: 1.17; }
 
 /* Home hero: copy left, app screenshot right (like the rows below) */
 .hero.hero-split { text-align: left; }
-.hero.hero-split .wrap { max-width: 1100px; grid-template-columns: 1.1fr 0.9fr; gap: clamp(36px, 6vw, 90px); align-items: center; justify-items: stretch; }
+.hero.hero-split .wrap { max-width: 1000px; grid-template-columns: minmax(0, 560px) auto; justify-content: center; gap: clamp(32px, 5vw, 64px); align-items: center; justify-items: stretch; }
+.hero-split .shot { width: 116px; border-radius: 16px; }
+.hero-split .media { align-self: start; padding-top: 10px; }
 .hero-split .hero-copy { display: grid; gap: 22px; justify-items: start; }
 .hero-split .btn { margin-top: 12px; }
 @media (max-width: 820px) {
   .hero.hero-split .wrap { grid-template-columns: 1fr auto; gap: 24px; }
-  .hero-split .shot { width: min(220px, 30vw); border-radius: 24px; }
+  .hero-split .shot { width: 110px; border-radius: 15px; }
 }
 @media (max-width: 560px) {
   .hero.hero-split { padding: 110px 0 56px; }
@@ -125,7 +127,7 @@ h2 { font-size: clamp(24px, 2.2vw, 28px); line-height: 1.17; }
   .hero-split .hero-copy p { font-size: 14px; line-height: 1.5; }
   .hero-split .btn { margin-top: 4px; width: auto; min-height: 42px; font-size: 13px; padding: 0 12px; gap: 6px; white-space: nowrap; }
   .hero-split .btn svg { width: 13px; height: 13px; }
-  .hero-split .shot { width: 34vw; border-radius: 16px; }
+  .hero-split .shot { width: 27vw; border-radius: 14px; }
 }
 
 /* Outlined button, italic, like the FS "Commissions" button */
