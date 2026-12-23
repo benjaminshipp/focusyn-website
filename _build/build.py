@@ -134,6 +134,7 @@ def footer():
     <nav aria-label="Footer">
       <a href="/support/">Support</a>
       <a href="{PRIVACY_URL}">Privacy</a>
+      <a href="/ai-disclosure/">AI disclosure</a>
       <a href="{YOUTUBE_URL}" rel="noopener">YouTube</a>
     </nav>
   </div>
@@ -276,6 +277,44 @@ def support():
 """ + footer()
 
 
+# ---------------------------------------------------------------- AI disclosure (Ben's wording)
+
+AI_HUMAN = [
+    "Synthesis, sampling and creating DSP chains",
+    "Mixing, mastering &amp; recording analog, acoustic and digital instruments",
+    "Design choice &amp; branding",
+    "Audio concepts &amp; executive decisions regarding project direction",
+    "Animation &amp; visual composition",
+]
+AI_TOOLS = [
+    "App development and maintenance",
+    "Image &amp; asset generation",
+    "Procedural script writing for motion graphics pipelines",
+    "Video encoding &amp; post processing",
+]
+
+
+def ai_disclosure():
+    desc = "How Focusyn Audio uses AI, and what it doesn't: no generative AI in music or audio production."
+    li = lambda items: "".join(f"<li>{x}</li>" for x in items)
+    return head("AI Disclosure | Focusyn Audio", desc, "/ai-disclosure/") + f"""
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="reveal">AI disclosure</h1>
+      <p class="reveal">Focusyn Audio does not use generative AI in any stage of music or audio production, including mixing &amp; mastering. Everything is created directly from human inputs and human oversight.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <article class="text-page">
+      <section><h2>What a human is working on at Focusyn</h2><ul>{li(AI_HUMAN)}</ul></section>
+      <section><h2>AI tools may be used at Focusyn for the following things</h2><ul>{li(AI_TOOLS)}</ul></section>
+    </article>
+  </div>
+</main>
+""" + footer()
+
+
 # ---------------------------------------------------------------- privacy
 
 PRIVACY_UPDATED = "15 December 2026"
@@ -392,6 +431,7 @@ if __name__ == "__main__":
     write("index.html", home())
     write("support/index.html", support())
     write("privacy/index.html", privacy())
+    write("ai-disclosure/index.html", ai_disclosure())
     write("404.html", not_found())
     write("beta/index.html", beta())
     for path, ct in CAMPAIGN_LINKS.items():
@@ -401,6 +441,7 @@ if __name__ == "__main__":
   <url><loc>{SITE_URL}/</loc></url>
   <url><loc>{SITE_URL}/support/</loc></url>
   <url><loc>{SITE_URL}/privacy/</loc></url>
+  <url><loc>{SITE_URL}/ai-disclosure/</loc></url>
 </urlset>
 """)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
